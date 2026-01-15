@@ -1,0 +1,74 @@
+data List<a> = Nil | Cons(a, List<a>)
+
+fun map<a, b>(xs: List<a>, f: (a)'local -> b): List<b> =
+    match xs {
+        case Nil() -> Nil<b>()
+        case Cons(h, t) -> Cons<b>(f(h), map<a, b>(t, f))
+    }
+
+
+data LazyList<a>
+    = LNil
+    | LCons[lh, lt, ll](()'lh -> a, ()'lt -> LazyList<a>'ll)
+
+fun lazyMap[l]<a, b>(xs: LazyList<a>, f: (a)'l -> b): LazyList<b>'l =
+    match xs {
+        case LNil() -> LNil<b>()
+        case LCons(h, t) -> LCons[l, l, l]<b>(
+            fun() f(h()),
+            fun() lazyMap[l]<a, b>(t(), f)
+        )
+    }
+
+fun collect<a>(xs: LazyList<a>'local): List<a> =
+    match xs {
+        case LNil() -> Nil<a>()
+        case LCons(h, t) -> Cons<a>(h(), collect<a>(t()))
+    }
+
+
+data Unit = Unit
+
+data File = File
+
+fun print(file: File'local, x: Int): Unit =
+    Unit()
+
+fun printAll(file: File'local, xs: LazyList<Int>): Unit =
+    let ys: LazyList<Unit>'local = lazyMap[local]<Int, Unit>(xs, fun(x: Int) print(file, x)) in
+    let _: List<Unit> = collect<Unit>(ys) in
+    Unit()
+
+
+fun compose[lf, lg]<a, b, c>(f: (b)'lf -> c, g: (a)'lg -> b): (a)'lf+lg -> c =
+    fun(x: a) f(g(x))
+
+
+data Connection = Connection
+
+data Repository = Repository[lf, lc](File'lf, Connection'lc)
+
+fun makeRepository(file: File'lf, conn: Connection'lc): Repository'lf+lc =
+    Repository[lf, lc](file, conn)
+
+fun registerUser(repo: Repository'local, user: Int): Unit =
+    let file: File'local = match repo { case Repository(file, conn) -> file } in
+    print(file, user)
+
+
+fun map2<a <: Any'local, b <: Any'local>(xs: List<a>, f: (a)'local -> b): List<b> =
+    match xs {
+        case Nil() -> Nil<b>()
+        case Cons(h, t) -> Cons<b>(f(h), map2<a, b>(t, f))
+    }
+
+fun lazyMap2
+    [lf, la, lb]<a <: Any'la, b <: Any'lb>
+    (xs: LazyList<a>, f: (a)'lf -> b): LazyList<b>'lf+la =
+    match xs {
+        case LNil() -> LNil<b>()
+        case LCons(h, t) -> LCons[lf+la, lf+la, lf+la]<b>(
+            fun() f(h()),
+            fun() lazyMap2[lf, la, lb]<a, b>(t(), f)
+        )
+    }

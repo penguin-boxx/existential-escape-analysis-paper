@@ -1,0 +1,247 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.37.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           colang
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/penguin-boxx/colang#readme>
+homepage:       https://github.com/penguin-boxx/colang#readme
+bug-reports:    https://github.com/penguin-boxx/colang/issues
+author:         Andrey Stoyan
+maintainer:     andrey.stoyan.csam@gmail.com
+copyright:      2025 Andrey Stoyan
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+
+source-repository head
+  type: git
+  location: https://github.com/penguin-boxx/colang
+
+library
+  exposed-modules:
+      Common
+      Driver
+      Lexer
+      Parser
+      Syntax
+      Types
+      Typing
+      TypingCtx
+      TypingUtils
+  other-modules:
+      Paths_colang
+  autogen-modules:
+      Paths_colang
+  hs-source-dirs:
+      src
+  default-extensions:
+      AllowAmbiguousTypes
+      BangPatterns
+      BlockArguments
+      ConstraintKinds
+      DataKinds
+      DeriveAnyClass
+      DeriveDataTypeable
+      DeriveFoldable
+      DeriveFunctor
+      DeriveGeneric
+      DeriveTraversable
+      DerivingStrategies
+      DerivingVia
+      DisambiguateRecordFields
+      DuplicateRecordFields
+      EmptyCase
+      FlexibleContexts
+      FlexibleInstances
+      FunctionalDependencies
+      GADTs
+      GeneralizedNewtypeDeriving
+      ImplicitParams
+      ImportQualifiedPost
+      InstanceSigs
+      KindSignatures
+      LambdaCase
+      MultiParamTypeClasses
+      MultilineStrings
+      NamedFieldPuns
+      NoFieldSelectors
+      OverloadedLabels
+      PatternSynonyms
+      PolyKinds
+      QuantifiedConstraints
+      QuasiQuotes
+      RankNTypes
+      ScopedTypeVariables
+      StandaloneDeriving
+      StandaloneKindSignatures
+      TemplateHaskell
+      TupleSections
+      TypeApplications
+      TypeFamilyDependencies
+      TypeFamilies
+      TypeOperators
+      TypeSynonymInstances
+      ViewPatterns
+  ghc-options: -Wall -Wno-unrecognised-pragmas -Wno-unused-imports -Wno-noncanonical-monoid-instances -Wno-noncanonical-monad-instances -Wno-name-shadowing -Wno-unused-do-bind
+  build-depends:
+      GenericPretty
+    , base >=4.7 && <5
+    , containers
+    , mtl
+    , optics
+    , parsec
+    , pretty
+    , random
+    , uniplate
+  default-language: Haskell2010
+
+executable colang-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_colang
+  autogen-modules:
+      Paths_colang
+  hs-source-dirs:
+      app
+  default-extensions:
+      AllowAmbiguousTypes
+      BangPatterns
+      BlockArguments
+      ConstraintKinds
+      DataKinds
+      DeriveAnyClass
+      DeriveDataTypeable
+      DeriveFoldable
+      DeriveFunctor
+      DeriveGeneric
+      DeriveTraversable
+      DerivingStrategies
+      DerivingVia
+      DisambiguateRecordFields
+      DuplicateRecordFields
+      EmptyCase
+      FlexibleContexts
+      FlexibleInstances
+      FunctionalDependencies
+      GADTs
+      GeneralizedNewtypeDeriving
+      ImplicitParams
+      ImportQualifiedPost
+      InstanceSigs
+      KindSignatures
+      LambdaCase
+      MultiParamTypeClasses
+      MultilineStrings
+      NamedFieldPuns
+      NoFieldSelectors
+      OverloadedLabels
+      PatternSynonyms
+      PolyKinds
+      QuantifiedConstraints
+      QuasiQuotes
+      RankNTypes
+      ScopedTypeVariables
+      StandaloneDeriving
+      StandaloneKindSignatures
+      TemplateHaskell
+      TupleSections
+      TypeApplications
+      TypeFamilyDependencies
+      TypeFamilies
+      TypeOperators
+      TypeSynonymInstances
+      ViewPatterns
+  ghc-options: -Wall -Wno-unrecognised-pragmas -Wno-unused-imports -Wno-noncanonical-monoid-instances -Wno-noncanonical-monad-instances -Wno-name-shadowing -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      GenericPretty
+    , base >=4.7 && <5
+    , colang
+    , containers
+    , mtl
+    , optics
+    , parsec
+    , pretty
+    , random
+    , uniplate
+  default-language: Haskell2010
+
+test-suite colang-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_colang
+  autogen-modules:
+      Paths_colang
+  hs-source-dirs:
+      test
+  default-extensions:
+      AllowAmbiguousTypes
+      BangPatterns
+      BlockArguments
+      ConstraintKinds
+      DataKinds
+      DeriveAnyClass
+      DeriveDataTypeable
+      DeriveFoldable
+      DeriveFunctor
+      DeriveGeneric
+      DeriveTraversable
+      DerivingStrategies
+      DerivingVia
+      DisambiguateRecordFields
+      DuplicateRecordFields
+      EmptyCase
+      FlexibleContexts
+      FlexibleInstances
+      FunctionalDependencies
+      GADTs
+      GeneralizedNewtypeDeriving
+      ImplicitParams
+      ImportQualifiedPost
+      InstanceSigs
+      KindSignatures
+      LambdaCase
+      MultiParamTypeClasses
+      MultilineStrings
+      NamedFieldPuns
+      NoFieldSelectors
+      OverloadedLabels
+      PatternSynonyms
+      PolyKinds
+      QuantifiedConstraints
+      QuasiQuotes
+      RankNTypes
+      ScopedTypeVariables
+      StandaloneDeriving
+      StandaloneKindSignatures
+      TemplateHaskell
+      TupleSections
+      TypeApplications
+      TypeFamilyDependencies
+      TypeFamilies
+      TypeOperators
+      TypeSynonymInstances
+      ViewPatterns
+  ghc-options: -Wall -Wno-unrecognised-pragmas -Wno-unused-imports -Wno-noncanonical-monoid-instances -Wno-noncanonical-monad-instances -Wno-name-shadowing -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N -Wno-orphans -Wno-type-defaults
+  build-depends:
+      GenericPretty
+    , HUnit
+    , QuickCheck
+    , base >=4.7 && <5
+    , colang
+    , containers
+    , generic-arbitrary
+    , generic-random
+    , mtl
+    , optics
+    , parsec
+    , pretty
+    , quickcheck-classes-base
+    , random
+    , uniplate
+  default-language: Haskell2010
